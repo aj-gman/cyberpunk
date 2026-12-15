@@ -78,7 +78,7 @@
       "type": "special",
       "title": "SAS Royal Enfield Ordnance \"Spitfire\" 12mm Battle Pistol",
       "tags": "High Caliber, Smartgun Compatible, Double-Tap, Precision Shooting",
-      "notes": "A powerful 12mm semi-automatic battle pistol designed for military and specialist operations. The SAS configuration incorporates a modified firing mechanism capable of double-tap operation (ROF 2) and an integrated smartchip for compatibility with neural targeting systems.",
+      "notes": "A powerful 12mm semi-automatic battle pistol designed for military and specialist operations. The SAS configuration incorporates a modified firing mechanism capable of double-tap operation and an integrated smartchip for compatibility with neural targeting systems.",
       "size": 3
     },
     {
@@ -94,6 +94,20 @@
       "tags": "Cyberbike, Neural Vehicle Control, High-Speed, Enhanced Maneuverability, Armoured Chassis",
       "notes": "A heavily modified high-performance cyberbike engineered for exceptional speed, maneuverability, and combat survivability. Enhanced neural interface systems allow direct connection to a compatible vehicle link, while reinforced chassis armour provides additional protection. An integrated machine gun supplies offensive capability during high-speed engagements. ",
       "size": 3
+    },
+    {
+      "type": "basic",
+      "title": "12mm AP Rounds",
+      "tags": "",
+      "notes": "",
+      "size": 1
+    },
+    {
+      "type": "basic",
+      "title": "Cyberware disc (Hex)",
+      "tags": "",
+      "notes": "",
+      "size": 1
     }
   ],
   "inventory": {
@@ -109,19 +123,19 @@
       "title": "Zetatech \"Synapse-N7\" Neural Interface Suite",
       "tags": "Neural Interface, Direct Control, Smartgun Integration, Vehicle Interface",
       "notes": "A Zetatech neural processing system designed to establish direct communication between the nervous system and compatible electronic devices. Interface plugs enable physical connections, while dedicated smartgun and vehicle links facilitate neural control of firearms and vehicles. ",
-      "value": 3
+      "value": 1
     },
     {
       "title": "Kiroshi \"Sentinel-4\" Dual Cyberoptics ",
       "tags": "Target Acquisition, Infrared Vision, Flash Protection, Enhanced Vision, Smartgun Integration",
       "notes": "A pair of advanced Kiroshi cybernetic eyes equipped with infrared imaging, automatic brightness compensation, and integrated targeting overlays. The system supports enhanced visual processing and compatibility with linked smart weapon systems.",
-      "value": 3
+      "value": 1
     },
     {
       "title": "Dynalar \"Striker-L\" Combat Cyberarm (Left)",
       "tags": "Cybernetic Strength, Concealed Weaponry, Explosive Projectiles, Pop-up Blade",
       "notes": "A reinforced Dynalar cybernetic arm incorporating two independent concealed weapon systems. An integrated Militech MML-4 Micromissile Launcher provides ranged explosive capability, while a retractable Kendachi Monomolecular Combat Knife deploys from the forearm for close-quarters combat.",
-      "value": 3
+      "value": 1
     }
   ],
   "hitsCount": 3,
@@ -131,11 +145,27 @@
     false
   ],
   "trackers": {
-    "cyberpsy": 0,
+    "cyberpsy": 3,
     "humanity": 10
   },
   "conditions": {
-    "custom": []
+    "custom": [
+      {
+        "text": "Satiated",
+        "state": "blue",
+        "count": 1
+      },
+      {
+        "text": "Ears ringing",
+        "state": "red",
+        "count": 2
+      },
+      {
+        "text": "Flash PTSD",
+        "state": "red",
+        "count": 1
+      }
+    ]
   },
   "traumas": [
     {
