@@ -902,7 +902,7 @@
     <div class="nco-logo">
       <span><span class="logo-neon">NIGHT </span><span class="logo-city">CITY</span></span>
       <span class="logo-over">OVERDRIVE</span>
-      <span class="logo-version">v1.3.2.2</span>
+      <span class="logo-version">v1.3.2.3</span>
     </div>
     <span style="color:#444;font-size:20px;">|</span>
     <span style="color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:1px;">Character Sheet</span>
@@ -2840,6 +2840,28 @@
   // Apps Script POST a CORS-simple request (Apps Script cannot answer
   // preflights). The workbook is online-only: when the script URL is unset
   // or any request fails, the ASG modules stay gated and show nothing.
+  // A cross-origin request that the server refuses fails in the browser
+  // before this page can read a status: a closed Apps Script deployment
+  // answers 403 with a Google access-denied page that carries no CORS
+  // header, so fetch rejects with a bare TypeError - exactly like a dropped
+  // connection. Asking the same host for anything at all with a no-cors GET
+  // separates the two: any answer, even an opaque one, means the server
+  // refused the request, not that the connection is down.
+  function asgRequestLost(url, refusedCode, onDone) {
+    var settled = false;
+    function finish(code) { if (settled) return; settled = true; onDone(code); }
+    if (typeof navigator !== 'undefined' && navigator && navigator.onLine === false) { finish('offline'); return; }
+    if (typeof fetch !== 'function') { finish('offline'); return; }
+    var timer = setTimeout(function () { finish('offline'); }, 6000);
+    fetch(url, { method: 'GET', mode: 'no-cors', cache: 'no-store' }).then(function () {
+      clearTimeout(timer);
+      finish(refusedCode);
+    }, function () {
+      clearTimeout(timer);
+      finish('offline');
+    });
+  }
+
   var AsgBackend = {
     connected: false,
     token: '',
@@ -2867,7 +2889,9 @@
           AsgBackend.tokenExpiresAt = (data && data.expiresAt) || 0;
           onDone(AsgBackend.token ? null : 'offline');
         });
-      }).catch(function () { onDone('offline'); });
+      }).catch(function () {
+        asgRequestLost(window.CYBERPUNK_API_BASE, 'auth_refused', onDone);
+      });
     },
     ensureToken: function (onDone) {
       if (AsgBackend.token && Date.now() < AsgBackend.tokenExpiresAt - 60000) { onDone(null); return; }
@@ -2892,7 +2916,9 @@
             if (data && data.error) onDone(data, data.error);
             else onDone(data, null);
           });
-        }).catch(function () { onDone(null, 'offline'); });
+        }).catch(function () {
+          asgRequestLost(window.CYBERPUNK_ASG_SCRIPT_URL, 'backend_refused', function (err) { onDone(null, err); });
+        });
       });
     },
     load: function (onDone) {
@@ -3211,6 +3237,10 @@
     if (err === 'unconfigured') return 'The shared workbook is not configured on the server yet.';
     if (err === 'rate_limited') return 'Too many attempts - wait about a minute and try again.';
     if (err === 'bad_password') return 'The shared workbook refused that password.';
+    if (err === 'bad_token') return 'The shared workbook refused this page\'s access token - reload the page and enter the password again.';
+    if (err === 'backend_error') return 'The shared workbook server reported an error - try again in a moment.';
+    if (err === 'backend_refused') return 'The shared workbook server refused this page - its Apps Script deployment is not open to visitors. The admin has to redeploy it with access set to "Anyone".';
+    if (err === 'auth_refused') return 'The workbook password service refused this page - it only answers the published site. Open the sheet from the site and try again.';
     return 'The shared workbook is unreachable - check the connection and try again.';
   }
 
@@ -3275,9 +3305,12 @@
       if (err) {
         if (err === 'bad_password') asgPassword = '';
         if (AsgBackend.connected) { asgDropConnection(err); return; }
-        var reason = asgGateReason(err);
-        asgBackendStatus(reason);
-        asgRenderGate(reason);
+        // One reason, one place: the gate panel says why the workbook is
+        // closed and holds the button that retries. The status row above it
+        // only reports the connection state, so one failure is not printed
+        // twice in two different weights.
+        asgBackendStatus('Shared workbook not connected.');
+        asgRenderGate(asgGateReason(err));
         return;
       }
       asgApplyLoad(data);
@@ -3305,9 +3338,8 @@
     AsgBackend.connected = false;
     if (asgRefreshTimer) { clearTimeout(asgRefreshTimer); asgRefreshTimer = null; }
     if (asgSaveRetryTimer) { clearTimeout(asgSaveRetryTimer); asgSaveRetryTimer = null; }
-    var reason = asgGateReason(err) + ' Reconnecting…';
-    asgBackendStatus(reason);
-    asgRenderGate(reason);
+    asgBackendStatus('Shared workbook not connected.');
+    asgRenderGate(asgGateReason(err) + ' Reconnecting…');
     asgScheduleReconnect();
   }
   function asgScheduleReconnect() {
@@ -3321,9 +3353,8 @@
       if (err) {
         if (err === 'bad_password') {
           asgPassword = '';
-          var reason = 'The shared workbook refused the password - enter it again.';
-          asgBackendStatus(reason);
-          asgRenderGate(reason);
+          asgBackendStatus('Shared workbook not connected.');
+          asgRenderGate('The shared workbook refused the password - enter it again.');
           return;
         }
         asgScheduleReconnect();

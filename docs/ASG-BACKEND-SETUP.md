@@ -360,6 +360,16 @@ authenticated load every 10 seconds, replaying the pending in-memory edits
 after it reconnects. Permanent rejections (invariant or invalid ops) are
 never retried - see Conflicts and invariants below.
 
+The gate names which hop failed, because the two hops fail differently and
+only one of them is the player's own connection. **The shared workbook is
+unreachable** means nothing answered at all. **The shared workbook server
+refused this page** means the Apps Script deployment answered and turned the
+request away - it is not open to "Anyone", or the script has lost its
+authorisation - and the fix is in the Apps Script deployment, not in the
+page. **The workbook password service refused this page** means Vercel
+answered and rejected the origin, so the sheet was not opened from the
+published site.
+
 ## Conflicts and invariants
 
 Every save runs under the script's LockService: read, validate, write,
