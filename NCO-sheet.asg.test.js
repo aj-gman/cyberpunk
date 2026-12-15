@@ -555,8 +555,8 @@ describe('ASG sync robustness (independent audit)', () => {
   w.asgPassword='whatever';
   w.asgConnect();
   await Promise.resolve();
-  expect(w.document.getElementById('asg-backend-status').textContent).toContain('Too many attempts');
-  expect(w.document.getElementById('asg-backend-status').textContent).not.toContain('password');
+  expect(w.document.getElementById('asg-gate-reason').textContent).toContain('Too many attempts');
+  expect(w.document.getElementById('asg-gate-reason').textContent).not.toContain('password');
   expect(w.AsgBackend.connected).toBe(false);
  });
 });
@@ -706,6 +706,56 @@ describe('ASG online-only gate (owner direction 2026-11-19)', () => {
   w.asgConnect();
   expect(w.document.getElementById('asg-gate-reason').textContent).toContain('unreachable');
   expect(w.document.getElementById('asg-gate-reason').textContent).not.toContain('password');
+ });
+
+ it('a refused workbook request is reported as refused, not as a lost connection', async () => {
+  const w=rawSheet('pw');
+  w.CYBERPUNK_API_BASE='https://api.test/api';
+  w.CYBERPUNK_ASG_SCRIPT_URL='https://script.test/exec';
+  // The password check answers; the workbook request is refused the way a
+  // closed Apps Script deployment refuses it (no CORS header, so fetch
+  // rejects as if the network died), and the host still answers a no-cors
+  // probe - so the page must not blame the connection.
+  w.fetch=vi.fn((url, init)=>{
+   if (init && init.mode === 'no-cors') return Promise.resolve({ type:'opaque', status:0 });
+   if (String(url).indexOf('/asg-auth') >= 0) return Promise.resolve({ status:200, ok:true, json:()=>Promise.resolve({ token:'tok', expiresAt:Date.now()+3600000 }) });
+   return Promise.reject(new TypeError('Failed to fetch'));
+  });
+  w.asgPassword='pw';
+  w.asgConnect();
+  await new Promise(r=>setTimeout(r,20));
+  const gate=w.document.getElementById('asg-gate-reason').textContent;
+  expect(gate).toContain('refused this page');
+  expect(gate).not.toContain('unreachable');
+  expect(w.AsgBackend.connected).toBe(false);
+ });
+
+ it('a lost connection still reports the workbook as unreachable', async () => {
+  const w=rawSheet('pw');
+  w.CYBERPUNK_API_BASE='https://api.test/api';
+  w.CYBERPUNK_ASG_SCRIPT_URL='https://script.test/exec';
+  w.fetch=vi.fn(()=>Promise.reject(new TypeError('Failed to fetch'))); // nothing answers, probe included
+  w.asgPassword='pw';
+  w.asgConnect();
+  await new Promise(r=>setTimeout(r,20));
+  expect(w.document.getElementById('asg-gate-reason').textContent).toContain('unreachable');
+ });
+
+ it('names a server-reported failure instead of blaming the connection', () => {
+  const w=rawSheet('pw');
+  w.AsgBackend.load=(cb)=>cb(null,'backend_error');
+  w.asgConnect();
+  const gate=w.document.getElementById('asg-gate-reason').textContent;
+  expect(gate).toContain('reported an error');
+  expect(gate).not.toContain('unreachable');
+ });
+
+ it('explains a failure once: the gate carries the reason, the status row only the state', () => {
+  const w=rawSheet('pw');
+  w.AsgBackend.load=(cb)=>cb(null,'offline');
+  w.asgConnect();
+  expect(w.document.getElementById('asg-backend-status').textContent).toBe('Shared workbook not connected.');
+  expect(w.document.getElementById('asg-gate-reason').textContent).toContain('unreachable');
  });
 
  it('a fresh authenticated load lifts the gate and renders the workbook', () => {
