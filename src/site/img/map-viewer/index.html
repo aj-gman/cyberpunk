@@ -821,7 +821,7 @@
     // Region fills: hover names joined from the save's own tables (paths
     // carry culture<N>/religion<N> ids; "-gap" stroke twins are skipped).
     let svgEl = null;
-    try { svgEl = await addOverlay(dated.tableKey, true); } catch (error) { /* fall back below */ }
+    try { svgEl = await addOverlay(dated.tableKey, false); } catch (error) { /* fall back below */ }
     if (token !== renderToken) return;
     if (!svgEl) {
       extraOverlays.forEach((overlay) => map.removeLayer(overlay));
@@ -832,6 +832,9 @@
       return;
     }
     datedOverlay = extraOverlays[extraOverlays.length - 1];
+    // Only the named fills are hit targets. The overlay root keeps
+    // pointer-events: none, so the "-gap" stroke twins and every other
+    // layer's geometry are skipped when the browser hit-tests a hover.
     svgEl.querySelectorAll('path').forEach((path) => {
       const id = path.id || '';
       if (!id.startsWith(prefix) || id.includes('-gap')) return;
@@ -839,16 +842,13 @@
       const name = namesById.get(Number(id.slice(prefix.length)));
       if (!name) return;
       path.classList.add('map-region');
-      path.addEventListener('mouseover', () => {
-        tooltipEl.textContent = name;
-        tooltipEl.classList.add('visible');
-      });
-      path.addEventListener('mousemove', (event) => {
-        tooltipEl.style.left = event.clientX + 'px';
-        tooltipEl.style.top = event.clientY + 'px';
-      });
-      path.addEventListener('mouseout', () => tooltipEl.classList.remove('visible'));
+      path.dataset.regionName = name;
+      path.style.pointerEvents = 'all';
     });
+    // One delegated handler per event type instead of three per path.
+    svgEl.addEventListener('mouseover', onRegionOver);
+    svgEl.addEventListener('mousemove', onRegionMove);
+    svgEl.addEventListener('mouseout', onRegionOut);
 
     // Remaining layers in FMG draw order: zones, borders, routes, burg
     // icons, labels. Non-interactive so region hover passes through.
@@ -1146,6 +1146,31 @@
   // Only used by tile-backed layers. Dated vector layers get exact
   // names from path hover instead.
   const tooltipEl = document.getElementById('mapTooltip');
+  // Dated-layer region hover is delegated: named fill paths carry their
+  // label in data-region-name, and one listener per event type sits on the
+  // layer root instead of three listeners on every path.
+  function regionNameFromEvent(event) {
+    const target = event.target;
+    return (target && target.dataset && target.dataset.regionName) || null;
+  }
+
+  function onRegionOver(event) {
+    const name = regionNameFromEvent(event);
+    if (!name) return;
+    tooltipEl.textContent = name;
+    tooltipEl.classList.add('visible');
+  }
+
+  function onRegionMove(event) {
+    if (!tooltipEl.classList.contains('visible')) return;
+    tooltipEl.style.left = event.clientX + 'px';
+    tooltipEl.style.top = event.clientY + 'px';
+  }
+
+  function onRegionOut(event) {
+    if (!regionNameFromEvent(event)) return;
+    tooltipEl.classList.remove('visible');
+  }
   // Hover sampling draws tiles into 960x960 canvases (~3.7 MB each);
   // keep only the most recently used few so long hover sessions can't
   // grow memory without limit.
