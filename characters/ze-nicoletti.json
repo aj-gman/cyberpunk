@@ -122,7 +122,7 @@
   ],
   "hitsCount": 3,
   "hits": [
-    false,
+    true,
     false,
     false
   ],
@@ -136,13 +136,18 @@
         "text": "Smog",
         "state": "red",
         "count": 1
+      },
+      {
+        "text": "Satiated",
+        "state": "blue",
+        "count": 1
       }
     ]
   },
   "traumas": [
     {
       "marked": true,
-      "text": "Pile of Bodies (3)"
+      "text": "Pile of Bodies (2)"
     }
   ],
   "flaws": [
@@ -155,7 +160,7 @@
   ],
   "flaw1": "Obvious Mark",
   "flaw2": "Enemies in low places",
-  "stuntPoints": 0,
+  "stuntPoints": 2,
   "drive": {
     "text": "",
     "pips": [
