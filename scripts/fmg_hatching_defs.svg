@@ -1,0 +1,179 @@
+<g id="defs-hatching">
+          <pattern id="hatch0" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch1" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch2" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch3" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch4" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 1.5" />
+            <line x1="0" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch5" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 1.5" />
+            <line x1="0" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch6" patternUnits="userSpaceOnUse" width="5" height="5">
+            <circle cx="2.5" cy="2.5" r="1" style="fill: black" />
+          </pattern>
+          <pattern id="hatch7" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="3" transform="rotate(-45 0 0)" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch8" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="3" style="stroke: black; stroke-width: 2.5" />
+          </pattern>
+          <pattern id="hatch9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="3" style="stroke: black; stroke-width: 2.5" />
+          </pattern>
+          <pattern id="hatch10" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="3" y2="0" style="stroke: black; stroke-width: 2.5" />
+          </pattern>
+          <pattern id="hatch11" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="3" style="stroke: black; stroke-width: 2.5" />
+          </pattern>
+          <pattern id="hatch12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="1" x2="0" y2="3" style="stroke: black; stroke-width: 1.5" />
+            <line x1="1" y1="0" x2="3" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch13" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="3" style="stroke: black; stroke-width: 1.5" />
+            <line x1="0" y1="0" x2="3" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch14" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="1" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch15" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="1" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch16" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="1" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch17" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="1" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 1.5" />
+            <line x1="1" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch18" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="1" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 1.5" />
+            <line x1="1" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch19" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="2" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch20" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="2" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch21" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="2" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch22" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="2" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 1.5" />
+            <line x1="2" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch23" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="3" style="stroke: black; stroke-width: 1.5" />
+            <line x1="0" y1="0" x2="3" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch24" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="2" y1="0" x2="0" y2="4" style="stroke: black; stroke-width: 1.5" />
+            <line x1="2" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch25" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="2" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch26" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="2" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch27" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="2" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch28" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="2" y1="0" x2="0" y2="2" style="stroke: black; stroke-width: 2" />
+          </pattern>
+          <pattern id="hatch29" patternTransform="rotate(30 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="1" x2="0" y2="3" style="stroke: black; stroke-width: 1.5" />
+            <line x1="1" y1="0" x2="3" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch30" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="1" y1="0" x2="0" y2="3" style="stroke: black; stroke-width: 1.5" />
+            <line x1="1" y1="0" x2="3" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch31" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="1" y1="0" x2="0" y2="3" style="stroke: black; stroke-width: 1.5" />
+            <line x1="1" y1="0" x2="3" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch32" patternUnits="userSpaceOnUse" width="5" height="5">
+            <circle cx="2.5" cy="2.5" r="0.5" style="fill: black" />
+          </pattern>
+          <pattern id="hatch33" patternUnits="userSpaceOnUse" width="5" height="5">
+            <circle cx="2.5" cy="2.5" r="1.5" style="fill: black" />
+          </pattern>
+          <pattern id="hatch34" patternUnits="userSpaceOnUse" width="5" height="5">
+            <circle cx="3" cy="3" r="1" style="fill: black" />
+            <circle cx="1" cy="1" r="1" style="fill: black" />
+          </pattern>
+          <pattern id="hatch35" patternUnits="userSpaceOnUse" width="5" height="5">
+            <circle cx="3" cy="3" r="1.5" style="fill: black" />
+            <circle cx="1" cy="1" r="1.5" style="fill: black" />
+          </pattern>
+          <pattern id="hatch36" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="3" transform="rotate(-45 0 0)" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch37" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="0" y2="3" transform="rotate(-45 0 0)" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch38" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="4" y2="4" style="stroke: black; stroke-width: 1.5" />
+            <line x1="0" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch39" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="4" y2="4" style="stroke: black; stroke-width: 1.5" />
+            <line x1="0" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch40" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="3" y2="3" style="stroke: black; stroke-width: 1.5" />
+            <line x1="0" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch41" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4" height="4">
+            <line x1="0" y1="0" x2="3" y2="3" style="stroke: black; stroke-width: 1.5" />
+            <line x1="0" y1="0" x2="4" y2="0" style="stroke: black; stroke-width: 1.5" />
+          </pattern>
+          <pattern id="hatch42" patternUnits="userSpaceOnUse" width="4" height="4">
+            <path d="M0 2Q1 .5 2 2T4 2" fill="none" style="stroke: black; stroke-width: 1" />
+          </pattern>
+          <pattern id="hatch43" patternUnits="userSpaceOnUse" width="4" height="4">
+            <path d="M0 2L1 1 3 3 4 2" fill="none" style="stroke: black; stroke-width: 1" />
+          </pattern>
+          <pattern id="hatch44" patternUnits="userSpaceOnUse" width="5" height="5">
+            <path d="M2.5 1V4M1 2.5H4" style="stroke: black; stroke-width: 1" />
+          </pattern>
+          <pattern id="hatch45" patternUnits="userSpaceOnUse" width="8" height="8">
+            <path d="M0 1H8M0 5H8M1 1V5M5 5V8M5 0V1" style="stroke: black; stroke-width: 1" />
+          </pattern>
+          <pattern id="hatch46" patternUnits="userSpaceOnUse" width="8" height="8">
+            <path d="M1 1.5h.01M4.5 1h.01M7 3h.01M2.5 4.5h.01M5.5 5.5h.01M1 7h.01M7.2 6.8h.01" style="stroke: black; stroke-width: 1.2; stroke-linecap: round" />
+          </pattern>
+          <pattern id="hatch47" patternUnits="userSpaceOnUse" width="8" height="8">
+            <path d="M0 0H4V4H0ZM4 4H8V8H4Z" style="fill: black" />
+          </pattern>
+          <pattern id="hatch48" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="8" height="8">
+            <path d="M0 0H4V4H0ZM4 4H8V8H4Z" style="fill: black" />
+          </pattern>
+          <pattern id="hatch49" patternUnits="userSpaceOnUse" width="8" height="8">
+            <path d="M0 0H4V8H0Z" style="fill: black" />
+          </pattern>
+          <pattern id="hatch50" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="8" height="8">
+            <path d="M0 0H4V8H0Z" style="fill: black" />
+          </pattern>
+          <pattern id="hatch51" patternUnits="userSpaceOnUse" width="8" height="8">
+            <path d="M0 0H2V8H0ZM3 0H5V8H3Z" style="fill: black" />
+          </pattern>
+          <pattern id="hatch52" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="8" height="8">
+            <path d="M0 0H2V8H0ZM3 0H5V8H3Z" style="fill: black" />
+          </pattern>
+        </g>
