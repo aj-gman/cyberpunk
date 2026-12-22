@@ -895,7 +895,18 @@
         const el = await addOverlay(name, false);
         if (token !== renderToken) return;
         if (name === 'labels') labelsEl = el;
-        if (name === 'zones') zonesEl = el;
+        if (name === 'zones') {
+          zonesEl = el;
+          // District zones are hit areas, not paint. A save can fill them
+          // with a hatch, which drawn over the faction/state fills reads as
+          // dots and muddies the colours underneath. Shape only; the hover
+          // glow below puts the colour back on purpose.
+          el.querySelectorAll('path').forEach((path) => {
+            path.setAttribute('fill', 'none');
+            path.removeAttribute('fill-opacity');
+            path.style.fill = 'none';
+          });
+        }
       } catch (error) {
         // A missing listed file just skips that overlay.
       }
