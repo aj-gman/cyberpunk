@@ -1,0 +1,360 @@
+{
+  "label": "December 2021",
+  "tables": {
+    "cultures": [
+      {
+        "i": 0,
+        "name": "Default"
+      },
+      {
+        "i": 1,
+        "name": "Mover",
+        "color": "#797594"
+      },
+      {
+        "i": 2,
+        "name": "Beaver",
+        "color": "#f6478d",
+        "removed": true
+      },
+      {
+        "i": 3,
+        "name": "Corpzoner",
+        "color": "#2d3d63"
+      },
+      {
+        "i": 4,
+        "name": "Streetscum",
+        "color": "#5a5cd0",
+        "removed": true
+      },
+      {
+        "i": 5,
+        "name": "Mallplexer",
+        "color": "#8d6348"
+      },
+      {
+        "i": 6,
+        "name": "Edgerunner",
+        "color": "#1bc1c8",
+        "removed": true
+      },
+      {
+        "i": 7,
+        "name": "Powerdealer",
+        "color": "#4a24d8"
+      },
+      {
+        "i": 8,
+        "name": "Beaver",
+        "color": "#344b24"
+      },
+      {
+        "i": 9,
+        "name": "Edgerunner",
+        "color": "#b329a4"
+      },
+      {
+        "i": 10,
+        "name": "Streetscum",
+        "color": "#581724"
+      }
+    ],
+    "religions": [
+      {
+        "i": 0,
+        "name": "No religion"
+      },
+      {
+        "i": 1,
+        "name": "Streetscum Spirits",
+        "color": "#797594",
+        "removed": true
+      },
+      {
+        "i": 2,
+        "name": "Mover Beliefs",
+        "color": "#2d3d63",
+        "removed": true
+      },
+      {
+        "i": 3,
+        "name": "Mover Ancestors",
+        "color": "#8d6348",
+        "removed": true
+      },
+      {
+        "i": 4,
+        "name": "Beaver Forefathers",
+        "color": "#4a24d8",
+        "removed": true
+      },
+      {
+        "i": 5,
+        "name": "Beaver Ancestors",
+        "color": "#344b24",
+        "removed": true
+      },
+      {
+        "i": 6,
+        "name": "Lympsfieldism",
+        "color": "#b329a4",
+        "removed": true
+      },
+      {
+        "i": 7,
+        "name": "Streetscum Spirits",
+        "color": "#581724",
+        "removed": true
+      },
+      {
+        "i": 8,
+        "name": "Street Queens",
+        "color": "#4ade80"
+      },
+      {
+        "i": 9,
+        "name": "Arasaka Loyalty",
+        "color": "#ffffff"
+      },
+      {
+        "i": 10,
+        "name": "Militech Superiority",
+        "color": "#ffe135"
+      },
+      {
+        "i": 11,
+        "name": "Sun On Yee",
+        "color": "#0ea5e9"
+      },
+      {
+        "i": 12,
+        "name": "The Enhanced",
+        "color": "#ec4899"
+      },
+      {
+        "i": 13,
+        "name": "Blood Razors",
+        "color": "#7f1d1d"
+      },
+      {
+        "i": 14,
+        "name": "Tyger Clawz",
+        "color": "#3b82f6"
+      },
+      {
+        "i": 15,
+        "name": "Piranhas",
+        "color": "#14b8a6"
+      },
+      {
+        "i": 16,
+        "name": "Weng Fang Tong",
+        "color": "#8b5cf6"
+      },
+      {
+        "i": 17,
+        "name": "Maelstrom",
+        "color": "#ef4444"
+      },
+      {
+        "i": 18,
+        "name": "The Mob",
+        "color": "#6366f1"
+      },
+      {
+        "i": 19,
+        "name": "Organitskaya",
+        "color": "#a855f7"
+      },
+      {
+        "i": 20,
+        "name": "Wild Things",
+        "color": "#fb923c"
+      },
+      {
+        "i": 21,
+        "name": "Inquisitors",
+        "color": "#f97316"
+      },
+      {
+        "i": 22,
+        "name": "El Norte Cartel",
+        "color": "#22d3ee"
+      },
+      {
+        "i": 23,
+        "name": "The Pack",
+        "color": "#a3e635"
+      },
+      {
+        "i": 24,
+        "name": "Voodoo Boys",
+        "color": "#166534"
+      },
+      {
+        "i": 25,
+        "name": "Bozos",
+        "color": "#6ee7b7"
+      },
+      {
+        "i": 26,
+        "name": "Red Chrome Legion",
+        "color": "#f43f5e"
+      },
+      {
+        "i": 27,
+        "name": "Statism",
+        "color": "#145fc1"
+      },
+      {
+        "i": 28,
+        "name": "Assertive Security Group",
+        "color": "#b05aaa"
+      }
+    ],
+    "states": [
+      {
+        "i": 0,
+        "name": "Neutrals"
+      },
+      {
+        "i": 1,
+        "removed": true
+      },
+      {
+        "i": 2,
+        "name": "Badlands",
+        "color": "#1ad7af",
+        "removed": true
+      },
+      {
+        "i": 3,
+        "name": "Heywood",
+        "color": "#ff7a45",
+        "removed": true
+      },
+      {
+        "i": 4,
+        "name": "Westbrook",
+        "color": "#21afd6",
+        "removed": true
+      },
+      {
+        "i": 5,
+        "name": "North Oak",
+        "color": "#e0ba2f",
+        "removed": true
+      },
+      {
+        "i": 6,
+        "name": "South NC",
+        "color": "#d83ea5",
+        "removed": true
+      },
+      {
+        "i": 7,
+        "name": "Rancho Coronado",
+        "color": "#ff893a",
+        "removed": true
+      },
+      {
+        "i": 8,
+        "name": "Pacifica",
+        "color": "#b5ea51",
+        "removed": true
+      },
+      {
+        "i": 9,
+        "name": "Militech",
+        "color": "#e3d645"
+      },
+      {
+        "i": 10,
+        "name": "Arasaka",
+        "color": "#ffffff"
+      },
+      {
+        "i": 11,
+        "name": "NCPD",
+        "color": "#113f8c"
+      },
+      {
+        "i": 12,
+        "name": "USA",
+        "color": "#d52d0a",
+        "swatch": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%224%22%20height%3D%224%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22hatch2%22%20patternUnits%3D%22userSpaceOnUse%22%20width%3D%224%22%20height%3D%224%22%20patternTransform%3D%22scale(1.92)%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%224%22%20y2%3D%220%22%20style%3D%22stroke%3A%20%23d52d0a%3B%20stroke-width%3A%202%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23hatch2)%22%2F%3E%3C%2Fsvg%3E\")"
+      },
+      {
+        "i": 13,
+        "name": "The Mob",
+        "color": "#7c4bcf"
+      },
+      {
+        "i": 14,
+        "name": "Organitskaya",
+        "color": "#f16cf3"
+      },
+      {
+        "i": 15,
+        "name": "El Norte Cartel",
+        "color": "#32dbf9"
+      },
+      {
+        "i": 16,
+        "name": "Psycho Gangs",
+        "color": "#ae0909"
+      },
+      {
+        "i": 17,
+        "name": "Weng Fang Tong",
+        "color": "#20b2d4"
+      },
+      {
+        "i": 18,
+        "name": "Tyger Clawz",
+        "color": "#a63cb3"
+      },
+      {
+        "i": 19,
+        "name": "Other Gangs",
+        "color": "#d51a1a",
+        "swatch": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%224%22%20height%3D%224%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22hatch5%22%20patternUnits%3D%22userSpaceOnUse%22%20width%3D%224%22%20height%3D%224%22%20patternTransform%3D%22rotate(45%200%200)%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%224%22%20style%3D%22stroke%3A%20%23d51a1a%3B%20stroke-width%3A%201.5%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%224%22%20y2%3D%220%22%20style%3D%22stroke%3A%20%23d51a1a%3B%20stroke-width%3A%201.5%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22url(%23hatch5)%22%2F%3E%3C%2Fsvg%3E\")"
+      }
+    ],
+    "zones": [
+      {
+        "i": 11,
+        "name": "Little Europe"
+      },
+      {
+        "i": 12,
+        "name": "Little Asia"
+      },
+      {
+        "i": 10,
+        "name": "University District"
+      },
+      {
+        "i": 16,
+        "name": "Nightlife District"
+      },
+      {
+        "i": 17,
+        "name": "Westside"
+      },
+      {
+        "i": 15,
+        "name": "NorCal Military Base"
+      },
+      {
+        "i": 18,
+        "name": "City Center"
+      },
+      {
+        "i": 19,
+        "name": "South Night City"
+      }
+    ]
+  }
+}
