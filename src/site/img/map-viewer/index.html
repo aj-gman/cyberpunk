@@ -744,16 +744,42 @@
     return metaCache[dateId];
   }
 
-  function datedFileFor(preset) {
+  // ── Per-date layer mapping ───────────────────────────────────────
+  // A manifest date may name its own layer and table per preset
+  // (`presets`). December 2021 onwards draws influence from the war map's
+  // states instead of the legacy religions layer; earlier dates keep the
+  // preset default, so their influence view is untouched. `mode: 'vector'`
+  // (political) draws that date's borders, zones and labels over the
+  // save's own basemap instead of the baked political tiles.
+  const DATED_PREFIX = { cultures: 'culture', religions: 'religion', states: 'state' };
+
+  function datedSpecFor(preset) {
     const date = dates[dateIndex];
-    if (!date || !preset.dated || !date.layers.includes(preset.dated)) return null;
-    return { url: `data/${date.id}/${preset.dated}.svg`, date, tableKey: preset.dated };
+    if (!date) return null;
+    const perDate = date.presets ? date.presets[preset.key] : null;
+    if (perDate) {
+      if (perDate.mode === 'vector') return { mode: 'vector', date };
+      if (perDate.layer && (date.layers || []).includes(perDate.layer)) {
+        const table = perDate.table || perDate.layer;
+        return { mode: 'fills', date, layer: perDate.layer, tableKey: table, prefix: DATED_PREFIX[table] || 'religion' };
+      }
+      return null;
+    }
+    if (!preset.dated || !(date.layers || []).includes(preset.dated)) return null;
+    return { mode: 'fills', date, layer: preset.dated, tableKey: preset.dated, prefix: DATED_PREFIX[preset.dated] || 'religion' };
+  }
+
+  function datedFileFor(preset) {
+    const spec = datedSpecFor(preset);
+    if (!spec || spec.mode !== 'fills') return null;
+    return { url: `data/${spec.date.id}/${spec.layer}.svg`, date: spec.date, tableKey: spec.tableKey, prefix: spec.prefix };
   }
 
   // ── Main render: swap layers for the current preset + date ──────
   async function render() {
     const token = ++renderToken;
     const preset = TILE_SETS.find((entry) => entry.key === currentKey);
+    const spec = datedSpecFor(preset);
     const dated = datedFileFor(preset);
 
     if (shownGroup) {
@@ -770,7 +796,7 @@
     legendEl.classList.remove('visible');
     tooltipEl.classList.remove('visible');
 
-    if (!dated) {
+    if (!spec) {
       // Tile behaviour for this preset: the current tiles, or the
       // date's own raster snapshot when the timeline entry has tiles.
       shownGroup = tileGroupFor(currentKey);
@@ -780,21 +806,23 @@
       return;
     }
 
+    const date = spec.date;
+    const hasLayer = (name) => !!(name && (date.layers || []).includes(name));
+
     // Start every layer download at once; the awaits below then hit the
     // cache instead of fetching one file after another.
-    ['basemap', dated.tableKey, 'zones', 'borders', 'routes', 'burgicons', 'labels']
-      .filter((name) => dated.date.layers.includes(name))
-      .forEach((name) => { loadSvg(`data/${dated.date.id}/${name}.svg`).catch(() => {}); });
+    ['basemap', dated ? dated.tableKey : null, 'zones', 'borders', 'routes', 'burgicons', 'labels']
+      .filter(hasLayer)
+      .forEach((name) => { loadSvg(`data/${date.id}/${name}.svg`).catch(() => {}); });
 
-    const meta = await loadMeta(dated.date.id);
+    const meta = dated ? await loadMeta(date.id) : null;
     if (token !== renderToken) return;
-    const table = meta && meta.tables ? meta.tables[dated.tableKey] : null;
+    const table = meta && meta.tables && dated ? meta.tables[dated.tableKey] : null;
     const namesById = new Map((table || []).map((entry) => [entry.i, entry.name]));
-    const prefix = dated.tableKey === 'cultures' ? 'culture' : 'religion';
 
     // Adds one dated SVG layer as an overlay stretched onto the tile grid.
     const addOverlay = async (name, interactive) => {
-      const el = (await loadSvg(`data/${dated.date.id}/${name}.svg`)).cloneNode(true);
+      const el = (await loadSvg(`data/${date.id}/${name}.svg`)).cloneNode(true);
       if (token !== renderToken) return null;
       el.setAttribute('width', GRID_W);
       el.setAttribute('height', GRID_H);
@@ -809,7 +837,7 @@
     // baked-in labels/routes and historical geography never bleed through.
     // Falls back to the political tiles when a date has no basemap yet.
     let baseFromSave = false;
-    if (dated.date.layers.includes('basemap')) {
+    if (hasLayer('basemap')) {
       try { baseFromSave = !!(await addOverlay('basemap', false)); } catch (error) { /* tile base */ }
     }
     if (token !== renderToken) return;
@@ -819,44 +847,55 @@
     }
 
     // Region fills: hover names joined from the save's own tables (paths
-    // carry culture<N>/religion<N> ids; "-gap" stroke twins are skipped).
+    // carry culture<N>/religion<N>/state<N> ids; "-gap" stroke twins are
+    // skipped). A vector-only preset (political) draws no fills at all.
     let svgEl = null;
-    try { svgEl = await addOverlay(dated.tableKey, false); } catch (error) { /* fall back below */ }
-    if (token !== renderToken) return;
-    if (!svgEl) {
-      extraOverlays.forEach((overlay) => map.removeLayer(overlay));
-      extraOverlays = [];
-      shownGroup = tileGroupFor(currentKey); // fetch failed: fall back to tiles
-      shownGroup.addTo(map);
-      updateHash();
-      return;
+    if (dated) {
+      try { svgEl = await addOverlay(dated.tableKey, false); } catch (error) { /* fall back below */ }
+      if (token !== renderToken) return;
+      if (!svgEl) {
+        extraOverlays.forEach((overlay) => map.removeLayer(overlay));
+        extraOverlays = [];
+        shownGroup = tileGroupFor(currentKey); // fetch failed: fall back to tiles
+        shownGroup.addTo(map);
+        updateHash();
+        return;
+      }
+      datedOverlay = extraOverlays[extraOverlays.length - 1];
+      // Only the named fills are hit targets. The overlay root keeps
+      // pointer-events: none, so the "-gap" stroke twins and every other
+      // layer's geometry are skipped when the browser hit-tests a hover.
+      const prefix = dated.prefix;
+      svgEl.querySelectorAll('path').forEach((path) => {
+        const id = path.id || '';
+        if (!id.startsWith(prefix) || id.includes('-gap')) return;
+        if ((path.getAttribute('fill') || 'none') === 'none') return;
+        const name = namesById.get(Number(id.slice(prefix.length)));
+        if (!name) return;
+        path.classList.add('map-region');
+        path.dataset.regionName = name;
+        path.style.pointerEvents = 'all';
+      });
+      // One delegated handler per event type instead of three per path.
+      svgEl.addEventListener('mouseover', onRegionOver);
+      svgEl.addEventListener('mousemove', onRegionMove);
+      svgEl.addEventListener('mouseout', onRegionOut);
     }
-    datedOverlay = extraOverlays[extraOverlays.length - 1];
-    // Only the named fills are hit targets. The overlay root keeps
-    // pointer-events: none, so the "-gap" stroke twins and every other
-    // layer's geometry are skipped when the browser hit-tests a hover.
-    svgEl.querySelectorAll('path').forEach((path) => {
-      const id = path.id || '';
-      if (!id.startsWith(prefix) || id.includes('-gap')) return;
-      if ((path.getAttribute('fill') || 'none') === 'none') return;
-      const name = namesById.get(Number(id.slice(prefix.length)));
-      if (!name) return;
-      path.classList.add('map-region');
-      path.dataset.regionName = name;
-      path.style.pointerEvents = 'all';
-    });
-    // One delegated handler per event type instead of three per path.
-    svgEl.addEventListener('mouseover', onRegionOver);
-    svgEl.addEventListener('mousemove', onRegionMove);
-    svgEl.addEventListener('mouseout', onRegionOut);
 
     // Remaining layers in FMG draw order: zones, borders, routes, burg
     // icons, labels. Non-interactive so region hover passes through.
-    for (const name of ['zones', 'borders', 'routes', 'burgicons', 'labels']) {
-      if (!dated.date.layers.includes(name)) continue;
+    let labelsEl = null;
+    let zonesEl = null;
+    for (const name of ['conflict', 'zones', 'borders', 'routes', 'burgicons', 'labels']) {
+      if (!hasLayer(name)) continue;
+      // The conflict glow marks where two factions meet, so it belongs on
+      // the influence view only, above the fills and below the borders.
+      if (name === 'conflict' && (!dated || dated.tableKey !== 'states')) continue;
       try {
-        await addOverlay(name, false);
+        const el = await addOverlay(name, false);
         if (token !== renderToken) return;
+        if (name === 'labels') labelsEl = el;
+        if (name === 'zones') zonesEl = el;
       } catch (error) {
         // A missing listed file just skips that overlay.
       }
@@ -864,6 +903,13 @@
 
     usingDatedLayer = true;
     updateHash();
+    if (spec.mode === 'vector') {
+      // Political view: districts come from the zone shapes, labels are
+      // the click targets.
+      if (zonesEl) wireDistrictHover(zonesEl, date, token);
+      if (labelsEl) linkPoliticalLabels(labelsEl, token);
+      return;
+    }
     renderLegend(dated, svgEl, token);
   }
 
@@ -871,22 +917,7 @@
   // The political tiles bake their labels into the PNGs, so the current
   // date's labels.svg is overlaid invisibly and each label that resolves
   // to a wiki page becomes a hit target which opens the in-map panel.
-  async function setupPoliticalLabelLinks(token) {
-    const date = dates[dateIndex];
-    if (!date || !date.layers.includes('labels')) return;
-    const [pageIndex, labelSvg] = await Promise.all([
-      loadPageIndex(),
-      loadSvg(`data/${date.id}/labels.svg`).catch(() => null),
-    ]);
-    if (token !== renderToken || !pageIndex || !labelSvg) return;
-    if (currentKey !== 'political' || usingDatedLayer) return;
-
-    const el = labelSvg.cloneNode(true);
-    el.setAttribute('width', GRID_W);
-    el.setAttribute('height', GRID_H);
-    el.setAttribute('preserveAspectRatio', 'none');
-    el.classList.add('label-hit-layer');
-    el.style.pointerEvents = 'none'; // linked texts re-enable it below
+  function linkLabelTexts(el, pageIndex) {
     let linked = 0;
     el.querySelectorAll('text[data-label-type]').forEach((text) => {
       const name = (text.textContent || '').trim();
@@ -909,10 +940,98 @@
         openWikiPanel(name, url);
       });
     });
-    if (!linked) return;
+    return linked;
+  }
+
+  async function setupPoliticalLabelLinks(token) {
+    const date = dates[dateIndex];
+    if (!date || !date.layers.includes('labels')) return;
+    const [pageIndex, labelSvg] = await Promise.all([
+      loadPageIndex(),
+      loadSvg(`data/${date.id}/labels.svg`).catch(() => null),
+    ]);
+    if (token !== renderToken || !pageIndex || !labelSvg) return;
+    if (currentKey !== 'political' || usingDatedLayer) return;
+
+    const el = labelSvg.cloneNode(true);
+    el.setAttribute('width', GRID_W);
+    el.setAttribute('height', GRID_H);
+    el.setAttribute('preserveAspectRatio', 'none');
+    el.classList.add('label-hit-layer');
+    el.style.pointerEvents = 'none'; // linked texts re-enable it below
+    if (!linkLabelTexts(el, pageIndex)) return;
     const overlay = L.svgOverlay(el, GRID_BOUNDS, { interactive: true });
     overlay.addTo(map);
     extraOverlays.push(overlay);
+  }
+
+  // Vector political dates draw their labels for real; link them in place.
+  async function linkPoliticalLabels(labelsEl, token) {
+    const pageIndex = await loadPageIndex();
+    if (token !== renderToken || !pageIndex) return;
+    linkLabelTexts(labelsEl, pageIndex);
+  }
+
+  // ── Political districts (zones): hover to glow, double click to open ──
+  // The save carries no district labels, so the zone polygons are the
+  // districts: hovering one makes it glow in its own colour and shows its
+  // name, a double click opens that district's page in the map panel.
+  // FMG stores a hatch pattern as a zone colour, so the glow colours are
+  // picked here, one per district id (easy to retune).
+  const DISTRICT_COLOURS = {
+    10: '#a3e635', // University District
+    11: '#f97316', // Little Europe
+    12: '#22d3ee', // Little Asia
+    15: '#facc15', // NorCal Military Base
+    16: '#ec4899', // Nightlife District
+    17: '#38bdf8', // Westside
+    18: '#c084fc', // City Center
+    19: '#f43f5e'  // South Night City
+  };
+  const DISTRICT_FALLBACK = ['#f97316', '#22d3ee', '#a3e635', '#ec4899', '#38bdf8', '#facc15', '#c084fc', '#f43f5e'];
+
+  async function wireDistrictHover(zonesEl, date, token) {
+    const [meta, pageIndex] = await Promise.all([loadMeta(date.id), loadPageIndex()]);
+    if (token !== renderToken || !meta || !meta.tables || !meta.tables.zones) return;
+    const namesById = new Map(meta.tables.zones.map((entry) => [entry.i, entry.name]));
+    let spare = 0;
+    zonesEl.querySelectorAll('path').forEach((path) => {
+      const id = path.getAttribute('id') || '';
+      const match = id.match(/^zone(\d+)$/);
+      if (!match) return;
+      const name = namesById.get(Number(match[1]));
+      if (!name) return;
+      const colour = DISTRICT_COLOURS[match[1]] || DISTRICT_FALLBACK[spare++ % DISTRICT_FALLBACK.length];
+      path.style.pointerEvents = 'all';
+      path.style.cursor = 'pointer';
+      path.addEventListener('mouseover', () => {
+        path.style.fill = colour;
+        path.style.fillOpacity = '0.35';
+        path.style.stroke = colour;
+        path.style.strokeWidth = '6';
+        path.style.filter = `drop-shadow(0 0 6px ${colour})`;
+        tooltipEl.textContent = name;
+        tooltipEl.classList.add('visible');
+      });
+      path.addEventListener('mousemove', (event) => {
+        tooltipEl.style.left = event.clientX + 'px';
+        tooltipEl.style.top = event.clientY + 'px';
+      });
+      path.addEventListener('mouseout', () => {
+        path.style.fill = '';
+        path.style.fillOpacity = '';
+        path.style.stroke = '';
+        path.style.strokeWidth = '';
+        path.style.filter = '';
+        tooltipEl.classList.remove('visible');
+      });
+      path.addEventListener('dblclick', (event) => {
+        event.preventDefault();
+        event.stopPropagation(); // keep Leaflet from zooming instead
+        const url = lookupPage(pageIndex, name);
+        if (url) openWikiPanel(name, url);
+      });
+    });
   }
 
   // ── Legend for dated layers (active + wiped-out entries) ────────
@@ -922,7 +1041,7 @@
     const pageIndex = await loadPageIndex();
     if (token !== renderToken) return;
 
-    const prefix = dated.tableKey === 'cultures' ? 'culture' : 'religion';
+    const prefix = dated.prefix;
     const activeIds = new Set();
     svgEl.querySelectorAll('path').forEach((path) => {
       const id = path.id || '';
@@ -942,7 +1061,8 @@
     // Forefathers, Beaver Ancestors, Lympsfieldism. Snapshot data untouched.
     const hiddenInfluenceIds = new Set([1, 2, 3, 4, 5, 6, 7]);
     meta.tables[dated.tableKey]
-      .filter((entry) => entry.i !== 0) // skip "Default" / "No religion"
+      .filter((entry) => entry.i !== 0) // skip "Default" / "No religion" / "Neutrals"
+      .filter((entry) => !entry.removed) // states this save no longer has
       .filter((entry) => dated.tableKey !== 'religions' || !hiddenInfluenceIds.has(entry.i))
       .filter((entry) => showInactive || activeIds.has(entry.i))
       .forEach((entry) => {
@@ -951,13 +1071,19 @@
         item.className = 'legend-item' + (active ? '' : ' extinct');
         const chip = document.createElement('span');
         chip.className = 'legend-chip';
-        chip.style.background = entry.color;
+        // A hatching fill ("url(#hatch2-...)") reaches us as a data-URI tile
+        // built at snapshot time; a plain colour is used as-is.
+        chip.style.background = entry.swatch || entry.color;
+        if (entry.swatch) chip.style.backgroundSize = '8px 8px';
         // Strata pages are plural ("Edgerunners") while legend names are
         // singular: socioeconomic entries retry with a plural -s.
         // Faction legends map to their parent organization's page
         // (user-specified 2026-11-02): Statism -> NUSA, Arasaka Loyalty ->
         // Arasaka, Militech Superiority -> Militech.
-        const LEGEND_PAGE_ALIASES = { 'Assertive Security Group': 'ASG', 'Statism': 'NUSA', 'Arasaka Loyalty': 'Arasaka', 'Militech Superiority': 'Militech' };
+        // December 2021 onwards the influence legend is built from the war
+        // map's states: USA -> NUSA, Psycho Gangs / Other Gangs -> the
+        // Boostergangs page.
+        const LEGEND_PAGE_ALIASES = { 'Assertive Security Group': 'ASG', 'Statism': 'NUSA', 'Arasaka Loyalty': 'Arasaka', 'Militech Superiority': 'Militech', 'USA': 'NUSA', 'Psycho Gangs': 'Boostergangs of Night City', 'Other Gangs': 'Boostergangs of Night City' };
         const url = lookupPage(pageIndex, entry.name)
           || (dated.tableKey === 'cultures' ? lookupPage(pageIndex, entry.name + 's') : null)
           || (LEGEND_PAGE_ALIASES[entry.name] ? lookupPage(pageIndex, LEGEND_PAGE_ALIASES[entry.name]) : null);
