@@ -65,6 +65,30 @@
         "burgicons",
         "labels"
       ]
+    },
+    {
+      "id": "2021-12",
+      "label": "December 2021",
+      "layers": [
+        "basemap",
+        "cultures",
+        "states",
+        "zones",
+        "borders",
+        "routes",
+        "burgicons",
+        "labels",
+        "conflict"
+      ],
+      "presets": {
+        "influence": {
+          "layer": "states",
+          "table": "states"
+        },
+        "political": {
+          "mode": "vector"
+        }
+      }
     }
   ]
 }
