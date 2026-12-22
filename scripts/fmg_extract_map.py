@@ -12,7 +12,7 @@ Outputs (canvas coordinates, viewBox 0 0 W H), whichever the save contains:
   states.svg     state fills (state<N> paths)            - political / influence-by-state
   provinces.svg  province fills                          - only if the save drew them
   borders.svg    state + province borders
-  zones.svg      zones with hatch fills
+  zones.svg      district zones, shape only (fill dropped)
   routes.svg     roads + trails + searoutes, named
   burgicons.svg  town/city icons
   labels.svg     state / province / added labels with embedded fonts and text paths
@@ -384,7 +384,16 @@ def main():
     zones = grab("zones")
     if has_content(zones):
         n = set_names(zones, tables["zones"], "zone")
-        print("  zones: %d named from save data" % n)
+        # Zones are district hit areas, not paint. The save fills each zone
+        # with a hatch (FMG stores the district colour that way), and drawn
+        # over the state/faction fills it reads as dots that muddy the map
+        # underneath. Keep the shape, drop the paint: the viewer glows the
+        # shape on hover and takes the name from the zones table.
+        for path in zones.iter(q("path")):
+            path.set("fill", "none")
+            for attr in ("fill-opacity", "fill-rule"):
+                path.attrib.pop(attr, None)
+        print("  zones: %d named from save data (fills dropped)" % n)
         layers["zones"] = [zones]
 
     routes = grab("routes")
