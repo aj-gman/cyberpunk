@@ -3,6 +3,30 @@
 ---
 
 
+**Ticker snapshot (December 2021)**
+
+| Ticker                         | Change (%) |
+| ------------------------------ | ---------- |
+| [[Night City/Organizations/Corporations/Constitutional Arms\|2NDAM]] | -89.7      |
+| [[Night City/Organizations/Corporations/Arasaka\|ARSKA]]             | -99.9      |
+| [[Night City/Organizations/Corporations/Budget Arms\|BDGT]]          | -91.2      |
+| [[Night City/Organizations/Corporations/Biotechnica\|BIOTC]]         | -68.9      |
+| [[Night City/Organizations/Corporations/IEC\|ELECTRIC]]              | -66.1      |
+| [[Night City/Organizations/Corporations/EBM\|EUROTC]]                | -51.2      |
+| [[Night City/Organizations/Corporations/Kendachi\|KTN]]              | -75.1      |
+| [[Night City/Organizations/Corporations/Lazarus PMC\|LZRS]]          | -71.9      |
+| [[Night City/Organizations/Corporations/Militech\|MILTC]]            | -99.9      |
+| [[Night City/Organizations/Corporations/N54\|N54]]                   | -56.6      |
+| [[Night City/Organizations/Corporations/Night Corp\|NIGHT]]          | -10.2      |
+| [[Night City/Organizations/Corporations/Orbital Air\|ORBITL]]        | -67.1      |
+| [[Night City/Organizations/Corporations/Petrochem\|PTRCHM]]          | -86.6      |
+| [[Night City/Organizations/Corporations/Kang Tao\|SMRT]]             | -52.5      |
+| [[Night City/Organizations/Corporations/SovOil\|SOV]]                | -61.4      |
+| [[Night City/Organizations/Corporations/Techtronika\|TCHNK]]         | -66.2      |
+| [[Night City/Organizations/Corporations/Trauma Team\|TT]]            | -78.2      |
+| [[Night City/Organizations/Corporations/Zetatech\|ZTC]]              | -87.4      |
+
+
 **Ticker snapshot (November 2021)**
 
 | Ticker                         | Change (%) |

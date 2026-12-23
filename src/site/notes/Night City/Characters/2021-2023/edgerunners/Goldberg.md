@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-path":"Night City/Characters-2023/edgerunners/Goldberg.md","permalink":"/night-city/characters-2023/edgerunners/goldberg/","tags":["#npc","#4cw"],"dg-note-properties":{"tags":["#npc","#4cw"]}}
+{"dg-publish":true,"dg-path":"Night City/Characters-2023/edgerunners/Goldberg.md","permalink":"/night-city/characters-2023/edgerunners/goldberg/","dg-note-properties":{}}
 ---
 
 #npc #4cw 

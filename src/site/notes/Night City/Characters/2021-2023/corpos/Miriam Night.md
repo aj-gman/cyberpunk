@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-path":"Night City/Characters-2023/corpos/Miriam Night.md","permalink":"/night-city/characters-2023/corpos/miriam-night/","tags":["#npc","#4cw"],"dg-note-properties":{"tags":["#npc","#4cw"]}}
+{"dg-publish":true,"dg-path":"Night City/Characters-2023/corpos/Miriam Night.md","permalink":"/night-city/characters-2023/corpos/miriam-night/","dg-note-properties":{}}
 ---
 
 

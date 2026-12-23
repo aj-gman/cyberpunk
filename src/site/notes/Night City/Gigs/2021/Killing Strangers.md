@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-path":"Night City/Gigs/Killing Strangers.md","permalink":"/night-city/gigs/killing-strangers/","tags":["#4cw","#gig"],"dg-note-properties":{"tags":["#4cw","#gig"]}}
+{"dg-publish":true,"dg-path":"Night City/Gigs/Killing Strangers.md","permalink":"/night-city/gigs/killing-strangers/","tags":["4cw","gig"],"dg-note-properties":{"tags":["4cw","gig"]}}
 ---
 
 **System:** [[Rules/NCOverdrive/Neon City Overdrive (HUB)\|Neon City Overdrive (HUB)]]
