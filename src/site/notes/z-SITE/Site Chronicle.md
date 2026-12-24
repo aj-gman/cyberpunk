@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-path":"Site Chronicle.md","permalink":"/site-chronicle/","dg-note-properties":{}}
+{"dg-publish":true,"dg-path":"Site Chronicle.md","permalink":"/site-chronicle/","tags":["#fashion","#news","#ideology","#npc","#district","#dependency","#stratum","#boostergang","#role"],"dg-note-properties":{"tags":["#fashion","#news","#ideology","#npc","#district","#dependency","#stratum","#boostergang","#role"]}}
 ---
 
 ### To-Do
@@ -9,8 +9,20 @@
 	- [ ] Education
 	- [ ] Economy
 	- [ ] Transportation
-- [ ] Mechanics: [[Rules/NCOverdrive/Drive\|Drive]] and Darkest Cyberpunk
-- [x] Write up the After-Action Report for [[Night City/Gigs/2021/Thugs\|Thugs]]
+- [ ] Write more detailed pages for
+	- [ ] [[Night City/Organizations/States/United States of America\|United States of America]]
+	- [ ] [[Night City/Organizations/Corporations/Arasaka\|Arasaka]]
+	- [ ] [[Night City/Organizations/Corporations/Militech\|Militech]]
+- [ ] Mechanics
+	- [x] Darkest Cyberpunk
+	- [ ] [[Rules/NCOverdrive/Drive\|Drive]]
+### December 2026
+#### 23.12
+- Updated the map to December 2021; Updated stock ticker & #news  to December 2021
+- Created pages for [[Night City/Characters/2021-2023/corpos/Saburo Arasaka\|Saburo Arasaka]], [[Night City/Characters/2021-2023/corpos/Kei Arasaka\|Kei Arasaka]], [[Night City/Characters/2021-2023/corpos/Kazu Nagawa\|Kazu Nagawa]], [[Night City/Characters/2021-2023/corpos/Seiji Alexander Okano\|Seiji Alexander Okano]]
+#### 21.12
+- Reduced input lag and increased performance for the map viewer
+- December's Influence now draws from a separate "war view" from Azgaar
 ### November 2026
 #### 23.11
 - Updated map to November 2021

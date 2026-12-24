@@ -1,0 +1,9 @@
+---
+{"dg-publish":true,"permalink":"/night-city/others/events/21-12/militech-claims-morro-rock/","tags":["#4cw","#news"],"dg-note-properties":{"tags":["#4cw","#news"]}}
+---
+
+**December 2021**, [[Night City/Organizations/Corporations/N54\|N54]]
+
+[[Night City/Others/Events/21-12/State of Emergency Declared, USA Intervenes\|The moment the US Army set foot in Central Night City]], [[Night City/Organizations/Corporations/Militech\|Militech CEO]] [[Donald Lundee\|Donald Lundee]] issued an urgent demand to [[Night City/Characters/2021-2023/corpos/Elizabeth Kress\|Elizabeth Kress]] to *"Let us handle it!"*. With no response after a clearly stated request for deescalation by the [[Night City/Organizations/States/United States of America\|US]], [[Night City/Organizations/Corporations/Militech\|Militech]] has proceeded to claim [[Morro Rock\|Morro Rock]] as their own territory, citing the need to establish a military base and the prospect of *terra nullius*. Lawyers at both [[Night City/Organizations/Corporations/Merill, Asukaga & Finch\|Merill, Asukaga & Finch]] and [[Night City/Organizations/Corporations/Night Corp\|Night Corp]] have questioned this decision. But, with little ability to stop the military giant, they have not put forward any lawsuits.
+
+[[Night City/Organizations/Corporations/Militech\|Militech]] has moved in some of its navy, with at least one aircraft carrier and a destroyer present at this time. Furthermore, they've set up an entire base to which they've moved some of the employees from the [[Night City/Organizations/Corporations/Militech\|Militech Offices]] in [[Night City/Locations/Districts/City Center#Corporate Center\|Downtown NC]], claiming that [[Night City/Organizations/Corporations/Arasaka\|Arasaka]] might threaten the lives of innocent employees and not of soldiers.

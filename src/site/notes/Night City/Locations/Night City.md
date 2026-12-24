@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/night-city/locations/night-city/","tags":["location","4cw"],"dg-note-properties":{"tags":["location","4cw"]}}
+{"dg-publish":true,"permalink":"/night-city/locations/night-city/","tags":["#location","#4cw"],"dg-note-properties":{"tags":["#location","#4cw"]}}
 ---
 
 The **Free City of Night City (NC)** is an autonomous city-state founded on the shores of [Del Coronado Bay](https://cyberpunk.fandom.com/wiki/Del_Coronado_Bay) by [[Night City/Characters/2021-2023/corpos/Richard Night\|Richard Night]] in the 1990s, before and during [The Collapse](https://cyberpunk.fandom.com/wiki/The_Collapse_of_the_United_States). Formally located in [Northern California](https://cyberpunk.fandom.com/wiki/North_California), **Night City** functions without interference from **NorCal**, although the [[Night City/Organizations/States/United States of America\|United States of America]] built the [[NorCal Military Base\|NorCal Military Base]] in [[Night City/Locations/Dependencies/NorthOak\|NorthOak]] in 2016.
@@ -24,7 +24,7 @@ By 1998, most of the construction had finished, but [[Night City/Characters/2021
 
 By 2000, [[Night City/Locations/Districts/South Night City\|South Night City]] is declared a [[Night City/Others/Combat Zone\|Combat Zone]]. [[Night City/Organizations/Gangs/Boostergangs of Night City\|Gangs]] became proeminent actors both in [[Night City/Locations/Districts/South Night City\|the Zone]] and outside of it. Corporations started dividing the land how they saw fit and the construction companies, bankrolled and controlled by organized crime, began expanding into the services industries.
 
-The years since the new millennium saw Corporate [[Night City/Locations/Night City\|NC]] retreating into its own few zones - [[Night City/Locations/Districts/City Center\|City Center]], [[Night City/Locations/Dependencies/Rancho Coronado\|Rancho Coronado]], [[Night City/Locations/Districts/Westside\|Westside]] - and maintaining a strict security detail in and around them. Transportation was done via [[Night City/Others/Technology/NCART\|NCART]], armored buses or [[Night City/Others/Technology/AV\|AVs]].
+The years since the new millennium saw Corporate [[Night City/Locations/Night City\|NC]] retreating into its own few zones - [[Night City/Locations/Districts/City Center\|City Center]], [[Night City/Locations/Dependencies/Rancho Coronado\|Rancho Coronado]], [[Night City/Locations/Districts/Westside\|Night City/Locations/Districts/Westside]] - and maintaining a strict security detail in and around them. Transportation was done via [[Night City/Others/Technology/NCART\|NCART]], armored buses or [[Night City/Others/Technology/AV\|AVs]].
 
 By 2009, [[Night City/Locations/Night City\|Night City]] became renowned for its violence come sundown - drugs, prostitution, racketeering, random violence and cybernetic terrorism were all commonplace occurrences, to the point that [[Night City/Organizations/Gangs/The Mob\|The Mob]] seized on this by bankrolling a betting company that would become the [[Body Lotto\|Body Lotto]]. The [[Night City/Locations/Night City#Government & Politics\|City Council]] was controlled by organized crime and everything was going to shit.
 
@@ -41,7 +41,7 @@ The City is split between 6 internal districts and a [[Night City/Others/Combat 
 - [[Night City/Locations/Districts/Little Europe\|Little Europe]], managed by [[Night City/Characters/2021-2023/corpos/Romano Skiv\|Romano Skiv]]
 - [[Night City/Locations/Districts/Nightlife District\|Nightlife District]], managed by [[Night City/Characters/2021-2023/corpos/Rory Steiger\|Rory Steiger]]
 - [[Night City/Locations/Districts/University District\|University District]], managed by [[Night City/Characters/2021-2023/corpos/Isaac Erikson\|Isaac Erikson]]
-- [[Night City/Locations/Districts/Westside\|Westside]], managed by [[Night City/Characters/2021-2023/corpos/Dt. Spinner\|Dt. Spinner]]
+- [[Night City/Locations/Districts/Westside\|Night City/Locations/Districts/Westside]], managed by [[Night City/Characters/2021-2023/corpos/Dt. Spinner\|Dt. Spinner]]
 - [[Night City/Locations/Districts/South Night City\|South Night City]], managed by [[Night City/Characters/2021-2023/corpos/Hoyt Paulsen\|Hoyt Paulsen]]
 
 ### Dependencies
@@ -78,7 +78,7 @@ Smaller cities or regions that have developed around [[Night City/Locations/Nigh
 
 ## Law Enforcement & Crime
 [[Night City/Locations/Night City\|Night City]] has multiple institutions enforcing the law. 
-**In the Corporate Zone** ([[Night City/Locations/Districts/City Center\|most of the City Center]] and [[Night City/Locations/Districts/Westside\|Westside]]), hired security firms[^2] have been deputized by the [[Night City/Locations/Night City#Government & Politics\|City Council]] to carry out the investigation and punishment of unlawful activity.
+**In the Corporate Zone** ([[Night City/Locations/Districts/City Center\|most of the City Center]] and [[Night City/Locations/Districts/Westside\|Night City/Locations/Districts/Westside]]), hired security firms[^2] have been deputized by the [[Night City/Locations/Night City#Government & Politics\|City Council]] to carry out the investigation and punishment of unlawful activity.
 
 **In the Controlled Zones** ([[Night City/Locations/Districts/Little Asia\|Little Asia]], [[Night City/Locations/Districts/Little Europe\|Little Europe]], [[Night City/Locations/Districts/Nightlife District\|Nightlife District]], [[Night City/Locations/Districts/University District\|University District]]), crime is kept in check by security sweeps and surveillance by the [[Night City/Organizations/States/NCPD\|NCPD]]. The institution is chronically understaffed (thanks to the high deathrate on the job compared to the decent pay), which oftentimes means that zones of urban decay begin forming.
 

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-path":"Night City/Gigs/Thugs.md","permalink":"/night-city/gigs/thugs/","tags":["gig","4cw"],"dg-note-properties":{"tags":["gig","4cw"]}}
+{"dg-publish":true,"dg-path":"Night City/Gigs/Thugs.md","permalink":"/night-city/gigs/thugs/","tags":["#gig","#4cw"],"dg-note-properties":{"tags":["#gig","#4cw"]}}
 ---
 
 **System:** [[Rules/NCOverdrive/Neon City Overdrive (HUB)\|Neon City Overdrive (HUB)]]
@@ -9,7 +9,7 @@
 ## Premise
 [[Night City/Characters/!pc/The Gang\|The Gang]] begins investigating ways to gain influence for their new organization, [[Night City/Organizations/ASG\|ASG]]. They look for support with [[Night City/Organizations/Corporations/Night Corp\|Night Corp]] (perchance through [[Night City/Characters/2021-2023/edgerunners/Billy Night\|Billy Night]]?) and with [[Night City/Characters/2021-2023/corpos/Bruce Skiv\|Bruce Skiv]].
 
-[[Night City/Characters/2021-2023/edgerunners/Lowkey\|Lowkey]] returns, explaining his disappearance. He shares what pieces he could retrieve from [[Night City/Characters/2021-2023/edgerunners/Adam Smasher\|Adam Smasher]]'s indexes about [[Night City/Others/Technology/Soulkiller\|Soulkiller]]. [[Night City/Organizations/ASG\|ASG]] is quite large now, which means [[Night City/Characters/!pc/The Gang\|The Gang]] have a large pool of [[Night City/!society/Strata/Edgerunners\|Edgerunners]] to pick from, lest the [[Night City/Others/Events/NIGHT CITY BANS EDGERUNNING\|new laws]] get in the way.
+[[Night City/Characters/2021-2023/edgerunners/Lowkey\|Lowkey]] returns, explaining his disappearance. He shares what pieces he could retrieve from [[Night City/Characters/2021-2023/edgerunners/Adam Smasher\|Adam Smasher]]'s indexes about [[Night City/Others/Technology/Soulkiller\|Soulkiller]]. [[Night City/Organizations/ASG\|ASG]] is quite large now, which means [[Night City/Characters/!pc/The Gang\|The Gang]] have a large pool of [[Night City/!society/Strata/Edgerunners\|Edgerunners]] to pick from, lest the [[Night City/Others/Events/21-8/NIGHT CITY BANS EDGERUNNING\|new laws]] get in the way.
 
 [[Night City/Characters/!pc/The Gang\|The Gang]] must contend with their new-found power and face offers/threats from the [[Night City/Organizations/Gangs/Organitskaya\|Organitskaya]] and [[Night City/Organizations/Gangs/El Norte Cartel\|El Norte Cartel]].
 
@@ -19,7 +19,7 @@
 
 Then, [[Night City/Characters/!pc/The Gang\|The Gang]] met [[Night City/Characters/2021-2023/edgerunners/Stanislavski\|Stanislavski]] in [[Night City/Locations/Districts/Little Europe#East Marina\|Little Europe#East Marina]], where the [[Night City/Organizations/Gangs/Organitskaya\|Organitskaya]] proposed that [[Night City/Organizations/ASG\|ASG]] intervene on behalf of [[Night City/Locations/Districts/South Night City\|South Night City]], kicking out [[Night City/Characters/2021-2023/corpos/Bruce Skiv\|the Mob]] and [[Night City/Organizations/Corporations/Militech\|Militech]]. [[Night City/Characters/!pc/The Gang\|The Gang]] refused and almost had a standoff with [[Night City/Characters/2021-2023/edgerunners/Stanislavski\|Stanislavski]] in his own den.
 
-Going up to [[Night City/Locations/Dependencies/NorthOak\|NorthOak]], they met [[Night City/Characters/2021-2023/corpos/Bruce Skiv\|Bruce Skiv]] in prison, where they discussed future plans and assured he'd commit to support them going public with one condition: they get rid of the [[Night City/Organizations/Gangs/Organitskaya\|Organitskaya]]'s strongmen from [[Night City/Locations/Districts/Little Europe#Little Italy\|Little Europe#Little Italy]] and eliminate their influence from [[Night City/Locations/Districts/Westside\|Westside]].
+Going up to [[Night City/Locations/Dependencies/NorthOak\|NorthOak]], they met [[Night City/Characters/2021-2023/corpos/Bruce Skiv\|Bruce Skiv]] in prison, where they discussed future plans and assured he'd commit to support them going public with one condition: they get rid of the [[Night City/Organizations/Gangs/Organitskaya\|Organitskaya]]'s strongmen from [[Night City/Locations/Districts/Little Europe#Little Italy\|Little Europe#Little Italy]] and eliminate their influence from [[Night City/Locations/Districts/Westside\|Night City/Locations/Districts/Westside]].
 - 4 borgs are [[Night City/Organizations/States/NCPD\|NCPD]] lieutenants or detectives 
 - 4 borgs are [[Edgerunners \|Edgerunners ]]
 - 4 borgs are [[Rules/CPRED/Roles/Fixer\|Fixers]]

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/night-city/others/events/21-11/see-active-combat-zones/","tags":["4cw","news"],"dg-note-properties":{"tags":["4cw","news"]}}
+{"dg-publish":true,"permalink":"/night-city/others/events/21-11/see-active-combat-zones/","tags":["#4cw","#news"],"dg-note-properties":{"tags":["#4cw","#news"]}}
 ---
 
 **November 2021, [[Night City/Characters/2021-2023/corpos/AAP\|AAP]]**
@@ -11,7 +11,7 @@
 - [[Night City/Locations/Districts/South Night City\|South Night City]]
 - [[Night City/Locations/Districts/Little Asia\|Little Asia]]
 - [[Night City/Locations/Districts/City Center\|City Center]]
-- [[Night City/Locations/Districts/Westside\|Westside]]
+- [[Night City/Locations/Districts/Westside\|Night City/Locations/Districts/Westside]]
 
 #### Zones with indirect [[Night City/Organizations/Corporations/Militech\|Militech]] vs [[Night City/Organizations/Corporations/Arasaka\|Arasaka]] conflict
 - [[Night City/Locations/Districts/University District\|University District]]
