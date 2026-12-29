@@ -6,5 +6,13 @@
 	"functions": {
 		"api/gm/page.js": { "includeFiles": "api/gm/_gm.html" }
 	},
-	"rewrites": [{ "source": "/gm", "destination": "/api/gm/page" }]
+	"rewrites": [{ "source": "/gm", "destination": "/api/gm/page" }],
+	"redirects": [
+		{ "source": "/", "destination": "https://aj-gman.github.io/cyberpunk/", "permanent": true },
+		{
+			"source": "/:path((?!api|gm).*)",
+			"destination": "https://aj-gman.github.io/cyberpunk/:path",
+			"permanent": true
+		}
+	]
 }
